@@ -19,7 +19,7 @@ test("links the mod and enables it on a clean home", t => {
   const f = fixture(t);
   assert.equal(f.run().status, 0);
   assert.ok(fs.existsSync(path.join(f.home, "claude-mods/cache-meter/.claude-plugin/plugin.json")));
-  assert.equal(JSON.parse(fs.readFileSync(f.settings)).env.CLAUDE_CODE_PLUGIN_DIRS, path.join(f.home, "claude-mods/cache-meter"));
+  assert.equal(JSON.parse(fs.readFileSync(f.settings)).env.CLAUDE_CODE_PLUGIN_DIRS, ["cache-meter"].map(name => path.join(f.home, "claude-mods", name)).join(path.delimiter));
 });
 
 test("merges settings, backs them up, and is idempotent", t => {
@@ -49,7 +49,22 @@ test("preserves a local mod and recognises an existing tilde path", t => {
   fs.writeFileSync(f.settings, original);
   assert.equal(f.run().status, 0);
   assert.equal(fs.lstatSync(mod).isSymbolicLink(), false);
+  assert.equal(JSON.parse(fs.readFileSync(f.settings)).env.CLAUDE_CODE_PLUGIN_DIRS, ["~/claude-mods/cache-meter"].join(path.delimiter));
+});
+
+test("preserves a local mod and does not duplicate its tilde path", t => {
+  const f = fixture(t);
+  for (const name of ["cache-meter"]) {
+    const mod = path.join(f.home, "claude-mods", name);
+    fs.mkdirSync(path.join(mod, ".claude-plugin"), { recursive: true });
+    fs.writeFileSync(path.join(mod, ".claude-plugin", "plugin.json"), JSON.stringify({ name }));
+    fs.writeFileSync(path.join(mod, "local.txt"), "Local edits stay intact");
+  }
+  const original = JSON.stringify({ env: { CLAUDE_CODE_PLUGIN_DIRS: ["~/claude-mods/cache-meter"].join(path.delimiter) } });
+  fs.writeFileSync(f.settings, original);
+  assert.equal(f.run().status, 0);
   assert.equal(fs.readFileSync(f.settings, "utf8"), original);
+  for (const name of ["cache-meter"]) assert.equal(fs.readFileSync(path.join(f.home, "claude-mods", name, "local.txt"), "utf8"), "Local edits stay intact");
 });
 
 test("does not overwrite malformed settings", t => {
