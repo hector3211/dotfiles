@@ -9,7 +9,7 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDir, "..");
 const sourceRoot = path.join(repoRoot, "pi", ".pi", "agent");
 const targetRoot = path.join(os.homedir(), ".pi", "agent");
-const resources = ["agents", "prompts", "extensions"];
+const resources = ["agents", "prompts", "extensions", "themes"];
 
 for (const resource of resources) {
   const source = path.join(sourceRoot, resource);
@@ -35,6 +35,13 @@ for (const resource of resources) {
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.symlinkSync(source, target, process.platform === "win32" ? "junction" : "dir");
   console.log(`[pi] Linked ${target} -> ${source}`);
+}
+
+const keys = path.join(targetRoot, "keybindings.json");
+if (!fs.existsSync(keys)) {
+  fs.mkdirSync(targetRoot, { recursive: true });
+  fs.copyFileSync(path.join(sourceRoot, "keybindings.json"), keys, fs.constants.COPYFILE_EXCL);
+  console.log(`[pi] Seeded local keybindings: ${keys}`);
 }
 
 const settings = path.join(targetRoot, "settings.json");

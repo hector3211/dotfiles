@@ -15,6 +15,8 @@ config.scrollback_lines = 10000
 config.disable_default_key_bindings = true
 
 config.keys = {
+	-- Send the Escape byte directly instead of encoding a synthetic Ctrl+[ chord.
+	{ key = "Escape", mods = "NONE", action = wezterm.action.SendString("\x1b") },
 	{ key = "c", mods = "CTRL|SHIFT", action = wezterm.action.CopyTo("Clipboard") },
 	{ key = "v", mods = "CTRL|SHIFT", action = wezterm.action.PasteFrom("Clipboard") },
 	{ key = "r", mods = "CTRL|SHIFT", action = wezterm.action.ReloadConfiguration },

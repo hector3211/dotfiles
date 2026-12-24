@@ -4,6 +4,9 @@
 local keymap = vim.keymap
 local opts = { noremap = true, silent = true }
 
+-- Leave Insert mode immediately, independently of completion/snippet callbacks.
+keymap.set("i", "<Esc>", "<Esc>", { silent = true, nowait = true, desc = "Exit Insert mode" })
+
 -- Highlight on search, but clear on pressing <Esc> in normal mode
 keymap.set("n", "<Esc>", ":nohlsearch<CR>", opts)
 

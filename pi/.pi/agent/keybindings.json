@@ -1,0 +1,8 @@
+{
+  "tui.altScreen.previousPrompt": ["ctrl+shift+up", "ctrl+up", "alt+h"],
+  "tui.altScreen.nextPrompt": ["ctrl+shift+down", "ctrl+down", "alt+l"],
+  "tui.altScreen.halfPageUp": ["up"],
+  "tui.altScreen.halfPageDown": ["down"],
+  "tui.editor.historyPrevious": ["alt+up", "alt+k"],
+  "tui.editor.historyNext": ["alt+down", "alt+j"]
+}

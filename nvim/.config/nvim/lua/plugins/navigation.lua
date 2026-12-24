@@ -3,13 +3,23 @@ return {
 		"folke/snacks.nvim",
 		opts = {
 			explorer = { enabled = false },
+			bigfile = { enabled = true, size = 1024 * 1024, line_length = 750 },
 			scroll = { enabled = false },
 		},
 	},
 	{
+		"saghen/blink.cmp",
+		opts = { completion = { list = { max_items = 80 } } },
+	},
+	{
 		"stevearc/oil.nvim",
 		dependencies = { "nvim-tree/nvim-web-devicons" },
-		lazy = false,
+		-- Directory arguments need Oil before Neovim reads the first buffer.
+		lazy = not vim.iter(vim.fn.argv()):any(function(path)
+			return vim.fn.isdirectory(path) == 1 or path:match("^oil.*://") ~= nil
+		end),
+		event = "VeryLazy",
+		cmd = "Oil",
 		opts = {
 			default_file_explorer = true,
 			keymaps = {
