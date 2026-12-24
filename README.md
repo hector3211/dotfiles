@@ -101,9 +101,11 @@ If an existing file conflicts with a symlink target, Stow stops and shows the co
 
 ## Shared AI Skills
 
-The canonical skill collection is `opencode/.config/opencode/skills/`. It contains the audited shared skill snapshot, including all 38 current Matt Pocock skills, the AWS collection, and curated OpenCode/Cloudflare skills. `opencode/skills-sources.json` records tracked upstream sources and explicitly lists skills without installation provenance; it is not a Skills CLI lockfile.
+The canonical skill collection is `opencode/.config/opencode/skills/`. It contains the audited shared skill snapshot, including the Matt Pocock skills and curated OpenCode/Cloudflare skills. `opencode/skills-sources.json` records tracked upstream sources and explicitly lists skills without installation provenance; it is not a Skills CLI lockfile.
 
 The October 2026 cleanup removed `to-issues` and `design-an-interface`, replaced `creating-ec2-image-builder-pipeline` with `amazon-ec2-image-builder`, and refreshed `aws-amplify`. The orphaned `using-superpowers` skill is not included (the separate Claude plugin is unaffected). Terraform is bundled as portable skill files rather than a machine-specific symlink. Other older skills were retained, not automatically upgraded.
+
+The December 2026 cleanup removed the AWS collection and all n8n skills because they were unused. Restore any of them from git history if needed.
 
 This directory is exposed at:
 
