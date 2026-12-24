@@ -2,7 +2,7 @@
 name: general
 description: General research, analysis, and self-contained implementation tasks via GPT-6 Luna with high thinking
 runner: pi
-model: openai-codex/gpt-6-luna
+model: opencode-go/gpt-6-luna
 thinking: high
 ---
 

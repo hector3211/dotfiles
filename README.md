@@ -144,7 +144,7 @@ The linker preserves existing local mods and unrelated settings, backs up settin
 
 ## Pi Configuration
 
-Portable Pi agents, prompt templates, and the subagent extension live under `pi/.pi/agent/`. The committed `settings.json.example` defaults to `openai-codex/gpt-5.6-sol` with medium thinking. The implementation, planning, review, security, and TDD subagents use `openai-codex/gpt-6.1-sol`. The `explore` and `general` subagents use `openai-codex/gpt-6-luna`, with medium and high thinking respectively. Both run through Pi rather than OpenCode.
+Portable Pi agents, prompt templates, and the subagent extension live under `pi/.pi/agent/`. The committed `settings.json.example` defaults to `cliproxy/claude-opus-5-6` with medium thinking. The `build`, `grill-me`, and `tdd-engineer` subagents use `cliproxy/claude-opus-5-6`, and `code-reviewer`, `plan`, and `security-engineer` use `cliproxy/gpt-6.3-astra`, all with medium thinking. The `explore` and `general` subagents use `opencode-go/gpt-6-luna` with high thinking. A new machine needs the `cliproxy` provider set up in Pi's `models.json` first; that file is not in this repo.
 
 Linux bootstrap runs the safe Pi resource linker automatically without linking the entire `~/.pi` directory. On Windows, or to configure only Pi, run:
 

@@ -7,8 +7,8 @@
   "skills": [
     "-../../.agents/skills/terraform-skill/POWER.md"
   ],
-  "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-5.6-sol",
+  "defaultProvider": "cliproxy",
+  "defaultModel": "claude-opus-5-6",
   "defaultThinkingLevel": "medium",
   "theme": "tokyo-night-storm"
 }

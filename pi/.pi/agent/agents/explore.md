@@ -2,8 +2,8 @@
 name: explore
 description: Fast, read-only code lookups, file reads, and web research via GPT-6 Luna
 runner: pi
-model: openai-codex/gpt-6-luna
-thinking: medium
+model: opencode-go/gpt-6-luna
+thinking: high
 tools: read, grep, find, ls, web_search, fetch_content, get_search_content, source_check
 ---
 
